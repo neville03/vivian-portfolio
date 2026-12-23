@@ -304,12 +304,35 @@ img {
 }
 
 .section-head {
-  padding: calc(60 * var(--u)) 0 calc(62 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr calc(400 * var(--u));
+  align-items: end;
+  gap: 48px;
+  padding: calc(48 * var(--u)) 0;
+}
+
+figure {
+  margin: 0;
+}
+
+.section-head figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+
+figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 400 0.75rem / 1.5 var(--mono);
+  text-transform: uppercase;
 }
 
 .statement {
-  margin-top: calc(12 * var(--u));
-  font: 400 calc(34 * var(--u)) / 1.15 var(--serif);
+  max-width: 13em;
+  margin-top: calc(14 * var(--u));
+  font: 400 calc(46 * var(--u)) / 1.08 var(--serif);
+  text-wrap: balance;
 }
 
 .clients {
@@ -457,6 +480,7 @@ img {
 }
 
 .works h3 {
+  text-wrap: balance;
   margin-top: 6px;
   font: 400 max(1.5rem, 28 * var(--u)) / 0.96 var(--display);
   text-transform: uppercase;
@@ -468,9 +492,90 @@ img {
   border: 1px solid var(--rule);
 }
 
-.reel {
+.play {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
   border: 0;
   border-radius: 7px;
+  cursor: pointer;
+}
+
+.play img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 198 / 107;
+  object-fit: cover;
+}
+
+.play span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  background: #1a1a1a59;
+  font: 400 0.75rem / 1 var(--mono);
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+
+.play:hover span {
+  background: #1a1a1a26;
+}
+
+.play b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #1a1a1ae0;
+  font-weight: 400;
+}
+
+.play svg {
+  width: 9px;
+  fill: currentColor;
+}
+
+.player {
+  width: min(1024px, 100vw - 32px, (100dvh - 110px) * 16 / 9);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+}
+
+.player::backdrop {
+  background: #1a1a1ae6;
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #000;
+}
+
+.player .pill {
+  display: flex;
+  margin: 0 0 12px auto;
+  color: var(--ink);
+  background: #fff;
+}
+
+.player .pill:hover {
+  background: #d9d9d5;
+}
+
+.player :focus-visible {
+  outline-color: #fff;
 }
 
 /* Contact */
@@ -589,7 +694,7 @@ a:hover > .arrow {
   outline-color: #fff;
 }
 
-body:has(.menu[open]) {
+body:has(dialog[open]) {
   overflow: hidden;
 }
 
@@ -732,8 +837,13 @@ body:has(.menu[open]) {
     grid-template-columns: 1fr;
   }
 
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .statement {
-    font-size: 1.875rem;
+    font-size: 2.125rem;
   }
 
   .clients {

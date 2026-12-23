@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { about, experience, services, site, strengths, works } from "./content";
 import Menu from "./menu";
+import Video from "./video";
 
 const Arrow = () => (
   <svg className="arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -93,8 +94,20 @@ export default function Home() {
 
         <section id="experience" className="wrap">
           <div className="rule section-head">
-            <p className="label">Trusted by &amp; experience</p>
-            <h2 className="statement">Building AI systems and digital products for forward-thinking teams.</h2>
+            <div>
+              <p className="label">Trusted by &amp; experience</p>
+              <h2 className="statement">Building AI systems and digital products for forward-thinking teams.</h2>
+            </div>
+            <figure>
+              <Image
+                src="/tubayo-event.webp"
+                alt="Vivian presenting from a laptop at a standing table"
+                width={543}
+                height={405}
+                unoptimized
+              />
+              <figcaption>Vivian at a Tubayo event</figcaption>
+            </figure>
           </div>
           <ul className="clients">
             {experience.map((e) => (
@@ -158,36 +171,22 @@ export default function Home() {
               </h2>
             </div>
             <ul>
-              {works.map((w, i) => {
-                const image = (
-                  <Image
-                    className={w.reel ? "shot reel" : "shot"}
-                    src={w.image}
-                    alt=""
-                    width={392}
-                    height={210}
-                    unoptimized
-                  />
-                );
-                return (
-                  <li key={w.title}>
-                    <div>
-                      <p className="kind">
-                        {number(i)} / {w.kind}
-                      </p>
-                      <h3>{w.title}</h3>
-                    </div>
-                    {w.reel && site.reel ? (
-                      <a href={site.reel} aria-label="Play the showreel">
-                        {image}
-                      </a>
-                    ) : (
-                      image
-                    )}
-                    <p>{w.text}</p>
-                  </li>
-                );
-              })}
+              {works.map((w, i) => (
+                <li key={w.title}>
+                  <div>
+                    <p className="kind">
+                      {number(i)} / {w.kind}
+                    </p>
+                    <h3>{w.title}</h3>
+                  </div>
+                  {w.video ? (
+                    <Video src={w.video} poster={w.image} title={w.title} />
+                  ) : (
+                    <Image className="shot" src={w.image} alt="" width={392} height={210} unoptimized />
+                  )}
+                  <p>{w.text}</p>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
