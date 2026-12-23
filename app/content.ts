@@ -3,8 +3,7 @@ export const site = {
   name: "Vivian Komuhendo",
   description: "Transforming ideas into scalable products and digital experiences that deliver results.",
   email: "viviankomuhendo@gmail.com",
-  // Paste the full profile URL and the LinkedIn links appear.
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/vivian-komuhendo-391517374/",
 };
 
 export const nav = [

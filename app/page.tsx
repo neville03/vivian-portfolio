@@ -46,7 +46,7 @@ export default function Home() {
         <section className="hero wrap">
           <header>
             <a className="brand" href="/">
-              Vivian — Software Dev
+              {site.name}
             </a>
             <Menu />
           </header>
@@ -203,17 +203,18 @@ export default function Home() {
               {site.email}
               <Arrow />
             </a>
-            {site.linkedin && (
-              <a className="linkedin" href={site.linkedin}>
-                <LinkedInMark />
-                Connect on LinkedIn
-                <Arrow />
-              </a>
-            )}
+            <a className="linkedin" href={site.linkedin}>
+              <LinkedInMark />
+              Connect on LinkedIn
+              <Arrow />
+            </a>
           </div>
         </div>
         <div className="foot">
           <span>Vivian Komuhendo — Kampala, Uganda</span>
+          <a className="foot-linkedin" href={site.linkedin} aria-label="Vivian on LinkedIn">
+            <LinkedInMark />
+          </a>
           <span>© {year} All rights reserved</span>
         </div>
       </footer>
