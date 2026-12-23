@@ -464,8 +464,31 @@ figcaption {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 14px;
+  position: relative;
   padding: 17px;
   border: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+
+.works li:hover,
+.works li:focus-within {
+  border-color: var(--ink);
+}
+
+/* The title link covers its whole card. */
+.works h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.works h3 .arrow {
+  width: 0.42em;
+  margin-left: 0.3em;
+}
+
+.works li:hover h3 .arrow {
+  transform: translate(2px, -2px);
 }
 
 .works li > p {

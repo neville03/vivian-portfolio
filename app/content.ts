@@ -59,8 +59,8 @@ export const about = {
 };
 
 export const works = [
-  { kind: "AI engineering", title: "TAI (Tubayo AI)", image: "/work/tai.webp", text: "Autonomous AI agent workflows and intelligent automation built for hospitality and operations." },
-  { kind: "Marketplace platform", title: "Tubayo", image: "/work/tubayo.webp", text: "Scalable travel marketplace architecture and seamless booking user experiences." },
-  { kind: "Web & operations", title: "Yaka Property Care", image: "/work/yaka.webp", text: "Bespoke digital operations and fine-living property care platform." },
+  { kind: "AI engineering", title: "TAI (Tubayo AI)", image: "/work/tai.webp", href: "https://www.taiagents.com/", text: "Autonomous AI agent workflows and intelligent automation built for hospitality and operations." },
+  { kind: "Marketplace platform", title: "Tubayo", image: "/work/tubayo.webp", href: "https://www.tubayo.com/", text: "Scalable travel marketplace architecture and seamless booking user experiences." },
+  { kind: "Web & operations", title: "Yaka Property Care", image: "/work/yaka.webp", href: "https://yakapropertycare.com/", text: "Bespoke digital operations and fine-living property care platform." },
   { kind: "Video editing studio", title: "Watchmen Schools: 2026 in review", image: "/work/watchmen-schools.webp", video: "/work/watchmen-schools.mp4", text: "High-impact brand narratives and visual content edited to make businesses stand out." },
 ];

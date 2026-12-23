@@ -177,7 +177,16 @@ export default function Home() {
                     <p className="kind">
                       {number(i)} / {w.kind}
                     </p>
-                    <h3>{w.title}</h3>
+                    <h3>
+                      {w.href ? (
+                        <a href={w.href} target="_blank" rel="noopener">
+                          {w.title}
+                          <Arrow />
+                        </a>
+                      ) : (
+                        w.title
+                      )}
+                    </h3>
                   </div>
                   {w.video ? (
                     <Video src={w.video} poster={w.image} title={w.title} />
